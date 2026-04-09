@@ -29,6 +29,9 @@ int main(void)
     astro earth;
     earth.size = 12.7f;
 
+    astro moon;
+    moon.size = 5.0f;
+
     astro mars;
     mars.size = 6.7f;
 
@@ -49,14 +52,15 @@ int main(void)
     double rad = 0;
     double rad2 = 0;
     while (!WindowShouldClose()) {
-        merkur.pos = updatePosition(merkur, 50, sun, 0.000478);
-        venus.pos = updatePosition(venus, 100, sun, 0.0003503);
-        earth.pos = updatePosition(earth, 150, sun, 0.0002979);
-        mars.pos = updatePosition(mars, 200, sun, 0.0002413);
-        jupiter.pos = updatePosition(jupiter, 250, sun, 0.0001306);
-        saturn.pos = updatePosition(saturn, 300, sun, 0.0000964);
-        uranus.pos = updatePosition(uranus, 350, sun, 0.0000681);
-        neptun.pos = updatePosition(neptun, 400, sun, 0.0000543);
+        merkur.pos = updatePosition(merkur, 50, sun, 0.0000478);
+        venus.pos = updatePosition(venus, 100, sun, 0.00003503);
+        earth.pos = updatePosition(earth, 150, sun, 0.00002979);
+        moon.pos = updatePosition(moon, 20, earth.pos, 0.0001);
+        mars.pos = updatePosition(mars, 200, sun, 0.00002413);
+        jupiter.pos = updatePosition(jupiter, 250, sun, 0.00001306);
+        saturn.pos = updatePosition(saturn, 300, sun, 0.00000964);
+        uranus.pos = updatePosition(uranus, 350, sun, 0.00000681);
+        neptun.pos = updatePosition(neptun, 400, sun, 0.00000543);
 
         BeginDrawing();
             ClearBackground(BLACK);
@@ -74,6 +78,7 @@ int main(void)
             DrawCircleV(merkur.pos, merkur.size, GREEN);
             DrawCircleV(venus.pos, venus.size, YELLOW);
             DrawCircleV(earth.pos, earth.size, BLUE);
+            DrawCircleV(moon.pos, moon.size, GRAY);
             DrawCircleV(mars.pos, mars.size, RED);
             DrawCircleV(jupiter.pos, jupiter.size, GREEN);
             DrawCircleV(saturn.pos, saturn.size, ORANGE);
